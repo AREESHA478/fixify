@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Profile - Mazdoor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Mazdoor <i class="fa-solid fa-helmet-safety"></i></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#workers" class="active">Workers</a></li>
+                <li><a href="index.html#how-it-works">Process</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Join Now</a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Worker Profile Header -->
+    <header class="worker-header">
+        <div class="container worker-header-content">
+            <div class="worker-profile-img-container">
+                <img src="" alt="Worker Profile" id="worker-img" class="worker-profile-img">
+            </div>
+            <div class="worker-profile-info">
+                <h1 id="worker-name">Loading Profile...</h1>
+                <p class="worker-profession" id="worker-profession">...</p>
+                <div class="worker-meta">
+                    <span><i class="fa-solid fa-star"></i> <span id="worker-rating">0.0</span> (Verified)</span>
+                    <span><i class="fa-solid fa-location-dot"></i> <span id="worker-location">Lahore</span></span>
+                    <span><i class="fa-solid fa-briefcase"></i> <span id="worker-experience">Exp.</span></span>
+                </div>
+                <div class="worker-badges">
+                    <span class="badge verified"><i class="fa-solid fa-shield-halved"></i> CNIC Verified</span>
+                    <span class="badge vaccination"><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content-grid">
+        <!-- Left Column: Details & Reviews -->
+        <div class="left-col">
+            <!-- About Section -->
+            <section class="detail-section reveal">
+                <h2>About Me</h2>
+                <p id="worker-about">
+                    Dedicated and skilled professional with a proven track record of delivering high-quality work.
+                    I take pride in my craftsmanship and ensure that every job, big or small, is completed to the
+                    highest standards.
+                </p>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="detail-section reveal">
+                <h2>Specializations</h2>
+                <div class="skills-tags" id="worker-skills">
+                    <span class="skill-tag">General Repair</span>
+                    <span class="skill-tag">Installation</span>
+                    <span class="skill-tag">Maintenance</span>
+                </div>
+            </section>
+
+            <!-- Portfolio/Gallery -->
+            <section class="detail-section reveal">
+                <h2>Recent Work Gallery</h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <img src="https://img.freepik.com/free-photo/electrician-working-with-cables_1303-26801.jpg"
+                            alt="Project 1">
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://img.freepik.com/free-photo/repairman-fixing-sink-pipe_1303-26620.jpg"
+                            alt="Project 2">
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://img.freepik.com/free-photo/carpenter-working-with-equipment_23-2148949818.jpg"
+                            alt="Project 3">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews -->
+            <section class="detail-section reveal">
+                <h2>Customer Reviews</h2>
+                <div class="review-list">
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong>Bilal Khan</strong>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                        </div>
+                        <p>Excellent service! Arrived exactly on time and fixed the issue quickly.</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong>Sara Ali</strong>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                        </div>
+                        <p>Very polite and professional. Cleaned up after work.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Booking Form (Sticky) -->
+        <div class="right-col">
+            <div class="booking-card sticky-card">
+                <h2>Book This Pro</h2>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <input type="time" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Location / Address</label>
+                        <input type="text" placeholder="House #, Street, City" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Description</label>
+                        <textarea placeholder="Briefly describe the issue..." rows="3" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: #888; margin-top: 10px;">
+                        <i class="fa-solid fa-lock"></i> Secure request. Pay after service.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Mazdoor <i class="fa-solid fa-helmet-safety"></i></h3>
+                <p>Your trusted partner for all home service needs.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#workers">Workers</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fa-solid fa-envelope"></i> help@mazdoor.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Arfa Software Park, Lahore</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <p style="text-align: center; opacity: 0.7;">&copy; 2024 Mazdoor Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/923001234567" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

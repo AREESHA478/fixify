@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Mazdoor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container dashboard-container" id="user-dash-container">
+
+        <div class="dash-grid">
+            <!-- Left Column (Sidebar) -->
+            <div class="dash-sidebar">
+                <a href="index.html" class="logo sidebar-logo">Mazdoor <i class="fa-solid fa-helmet-safety"></i></a>
+                <!-- Menu -->
+                <div class="dash-menu">
+                    <a href="#" class="active" id="menu-dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+                    <a href="#" id="menu-bookings"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+                    <a href="#" id="menu-favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+                    <a href="#" id="menu-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="index.html" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+
+            <!-- Right Column (Main Content) -->
+            <div class="dash-main">
+                <!-- Header -->
+                <div class="dash-header">
+                    <div>
+                        <h2>Welcome, <span id="dashboard-username">Ali</span>!</h2>
+                        <p style="color: #64748b;">Here is what's happening with your account.</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <button class="btn-icon-dash" id="notification-btn" title="Notifications"><i class="fa-regular fa-bell"></i><span class="badge-dot"></span></button>
+                        <div class="user-profile-dash">
+                            <label for="profile-pic-input" style="cursor: pointer;" title="Change Profile Picture">
+                                <img src="https://img.freepik.com/free-photo/young-bearded-man-with-striped-shirt_273609-5677.jpg" class="dash-avatar" id="profile-pic-img" alt="User">
+                            </label>
+                            <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard View -->
+                <div class="dash-view" id="view-dashboard">
+                    <!-- Wallet -->
+                    <div class="wallet-card">
+                        <h3>Mazdoor Wallet</h3>
+                        <div class="balance" id="user-balance">Rs. 2,500</div>
+                        <button class="btn btn-primary btn-top-up" style="width: 100%; border-radius: 10px;">Add Funds</button>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <div class="action-card" onclick="window.location.href='index.html#workers'">
+                            <div class="icon-circle"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <span>Find Worker</span>
+                        </div>
+                        <div class="action-card btn-top-up">
+                            <div class="icon-circle"><i class="fa-solid fa-wallet"></i></div>
+                            <span>Top Up</span>
+                        </div>
+                        <div class="action-card" id="action-history">
+                            <div class="icon-circle"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <span>History</span>
+                        </div>
+                        <div class="action-card emergency" id="dash-emergency-btn">
+                            <div class="icon-circle"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <span>Emergency</span>
+                        </div>
+                    </div>
+
+                    <!-- Active Booking -->
+                    <h3 style="margin-bottom: 20px; color: #1e293b;">Active Booking</h3>
+                    <!-- This section is now dynamic via script.js -->
+                    <div id="user-active-booking"></div>
+                </div>
+
+                <!-- My Bookings View -->
+                <div class="dash-view" id="view-bookings" style="display: none;">
+                    <h3 style="margin-bottom: 20px; color: #1e293b;">My Bookings</h3>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="hi-icon"><i class="fa-solid fa-check"></i></div>
+                            <div class="hi-details"><h4>Plumbing Repair with Usman Khan</h4><p>15 Oct 2024 • Rs. 800</p></div>
+                            <div class="hi-status completed">Completed</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="hi-icon cancel"><i class="fa-solid fa-xmark"></i></div>
+                            <div class="hi-details"><h4>AC Service with Bilal Hassan</h4><p>12 Oct 2024 • Rs. 0</p></div>
+                            <div class="hi-status cancelled">Cancelled</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Favorites View -->
+                <div class="dash-view" id="view-favorites" style="display: none;">
+                    <h3 style="margin-bottom: 20px; color: #1e293b;">Favorite Pros ❤️</h3>
+                    <div class="fav-list">
+                        <div class="fav-item">
+                            <img src="https://img.freepik.com/free-photo/female-worker-wearing-hard-hat_23-2148949835.jpg">
+                            <div><h5>Sana Malik</h5><small>Interior</small></div>
+                            <button class="btn-sm-book" data-worker-id="3">Book Now</button>
+                        </div>
+                        <div class="fav-item">
+                            <img src="https://img.freepik.com/free-photo/construction-worker-posing_23-2148949822.jpg">
+                            <div><h5>Usman Khan</h5><small>Plumber</small></div>
+                            <button class="btn-sm-book" data-worker-id="2">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div class="dash-view" id="view-settings" style="display: none;">
+                    <h3 style="margin-bottom: 20px; color: #1e293b;">Settings</h3>
+                    <div class="detail-section" style="margin-bottom: 30px;">
+                        <h2>Profile Information</h2>
+                        <form id="user-profile-form">
+                            <div class="form-group"><label>Full Name</label><input type="text" id="user-name-input" class="form-control" value="Areesha"></div>
+                            <div class="form-group"><label>Email Address</label><input type="email" id="user-email-display" class="form-control" value="ali@example.com" disabled></div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
